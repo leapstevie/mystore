@@ -1,0 +1,92 @@
+﻿@model List<PC_Store.Models.ProductModel>
+@{
+    ViewData["Title"] = "Accessories";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .specs-box {
+        background-color: #f8f9fa;
+        border-left: 4px solid #007bff;
+        padding: 10px;
+        margin: 5px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+        white-space: pre-line;
+    }
+
+    .product-img {
+        max-height: 60px;
+        max-width: 60px;
+        object-fit: contain;
+    }
+
+    .stock-progress {
+        height: 20px;
+    }
+</style>
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Accessories Inventory</h1>
+            </div>
+            <div class="col-sm-6">
+                <button class="btn btn-primary float-right" data-toggle="modal" data-target="#addAccessoryModal">
+                    <i class="fas fa-plus"></i> Add Accessory
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-body">
+                <table id="accessoriesTable" class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Model Number</th>
+                            <th>Name</th>
+                            <th>Image</th>
+                            <th>Specifications</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ModelNumber</td>
+                                <td>@item.Name</td>
+                                <td><img src="@item.ImageUrl" height="40"></td>
+                                <td>
+                                    <div class="specs-box">
+                                        @item.Specifications
+                                    </div>
+                                </td>
+                                <td>@item.CurrentStock / @item.StockLimit</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#accessoriesTable').DataTable({
+                responsive: true
+            });
+        });
+    </script>
+}

@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PPWSA</title>
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/AdminLTE-3.2.0/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/AdminLTE-3.2.0/dist/css/adminlte.min.css">
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+        <!-- Navbar -->
+        @await Html.PartialAsync("_Navbar")
+
+        <!-- Main Sidebar Container -->
+        @await Html.PartialAsync("_Sidebar")
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            @RenderBody()
+        </div>
+
+        <!-- Control Sidebar -->
+        <aside class="control-sidebar control-sidebar-dark">
+            <div class="p-3">
+                <h5>Title</h5>
+                <p>Sidebar content</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- REQUIRED SCRIPTS -->
+    <!-- JS -->
+    <script src="~/AdminLTE-3.2.0/plugins/jquery/jquery.min.js"></script>
+    <script src="~/AdminLTE-3.2.0/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/AdminLTE-3.2.0/dist/js/adminlte.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+<script>
+            $(document).ready(function() {
+            $('#detailImageUpload').change(function() {
+                var productId = $('#productId').val();
+                var formData = new FormData();
+                formData.append('productId', productId);
+                formData.append('detailImage', this.files[0]);
+
+                $.ajax({
+                    url: '/Products/AddDetailImage',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        location.reload();
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+﻿@model List<PC_Store.Models.ProductModel>
+@{
+    ViewData["Title"] = "Stock Levels";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Inventory Stock Levels</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Current Stock</h3>
+                    </div>
+                    <div class="card-body">
+                        <table id="stockTable" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Item ID</th>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Current Stock</th>
+                                    <th>Stock Limit</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var product in Model)
+                                {
+                                    <tr>
+                                        <td>@product.ModelNumber</td>
+                                        <td>@product.Name</td>
+                                        <td>@product.Category</td>
+                                        <td>@product.CurrentStock</td>
+                                        <td>@product.StockLimit</td>
+                                        <td>
+                                            @if (product.CurrentStock >= product.StockLimit * 0.5)
+                                            {
+                                                <span class="badge bg-success">In Stock</span>
+                                            }
+                                            else if (product.CurrentStock > 0)
+                                            {
+                                                <span class="badge bg-warning">Low Stock</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Out of Stock</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#stockTable').DataTable({
+                responsive: true,
+                order: [[3, 'asc']] // Sort by stock level by default
+            });
+        });
+    </script>
+}

@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Add New Accessory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="content-wrapper">
+    <section class="content-header">
+        <h1>New Accessory</h1>
+    </section>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card card-warning">
+                <div class="card-header">
+                    <h3 class="card-title">Accessory Information</h3>
+                </div>
+                <form>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Accessory Type</label>
+                            <select class="form-control">
+                                <option>Mouse</option>
+                                <option>Keyboard</option>
+                                <option>Mousepad</option>
+                                <option>Cooler</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Accessory Name</label>
+                            <input type="text" class="form-control" placeholder="e.g., Wireless Mouse X200">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Enter description"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Current Stock</label>
+                                    <input type="number" class="form-control" value="0">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Stock Limit</label>
+                                    <input type="number" class="form-control" value="15">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-warning">Save Accessory</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,113 @@
+﻿@model PC_Store.Models.ProductModel
+
+@{
+    ViewData["Title"] = "Add Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <h1>Add New Product</h1>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">Product Details</h3>
+            </div>
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Model Number -->
+                            <div class="form-group">
+                                <label asp-for="ModelNumber"></label>
+                                <input asp-for="ModelNumber" class="form-control" />
+                                <span asp-validation-for="ModelNumber" class="text-danger"></span>
+                            </div>
+
+                            <!-- Name -->
+                            <div class="form-group">
+                                <label asp-for="Name"></label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Brand" class="control-label"></label>
+                                <select asp-for="Brand" class="form-control" asp-items="ViewBag.Brands">
+                                    <option value="">Select Brand</option>
+                                </select>
+                                <span asp-validation-for="Brand" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Category" class="control-label"></label>
+                                <select asp-for="Category" class="form-control" asp-items="ViewBag.Categories">
+                                    <option value="">Select Category</option>
+                                </select>
+                                <span asp-validation-for="Category" class="text-danger"></span>
+                            </div>
+
+
+                            <!-- Price -->
+                            <div class="form-group">
+                                <label asp-for="Price"></label>
+                                <input asp-for="Price" type="number" class="form-control" min="0" step="0.01" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- Main Image -->
+                            <div class="form-group">
+                                <label asp-for="ImageFile">Main Product Image</label>
+                                <input asp-for="ImageFile" type="file" class="form-control" />
+                                <span asp-validation-for="ImageFile" class="text-danger"></span>
+                            </div>
+
+                            <!-- Gallery Images -->
+                            <div class="form-group">
+                                <label asp-for="ImageDetailFiles">Gallery Images</label>
+                                <input asp-for="ImageDetailFiles" type="file" class="form-control" multiple />
+                                <small class="form-text text-muted">You can select multiple images</small>
+                                <span asp-validation-for="ImageDetailFiles" class="text-danger"></span>
+                            </div>
+
+                            <!-- Current Stock -->
+                            <div class="form-group">
+                                <label asp-for="CurrentStock"></label>
+                                <input asp-for="CurrentStock" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="CurrentStock" class="text-danger"></span>
+                            </div>
+
+                            <!-- Stock Limit -->
+                            <div class="form-group">
+                                <label asp-for="StockLimit"></label>
+                                <input asp-for="StockLimit" type="number" class="form-control" min="1" />
+                                <span asp-validation-for="StockLimit" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specifications -->
+                    <div class="form-group">
+                        <label asp-for="Specifications"></label>
+                        <textarea asp-for="Specifications" class="form-control" rows="6"></textarea>
+                        <span asp-validation-for="Specifications" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                    <a asp-action="Index" class="btn btn-secondary float-right">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

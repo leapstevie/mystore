@@ -1,0 +1,11 @@
+# Visual Studio cache
+.vs/
+bin/
+obj/
+out/
+publish/
+Debug/
+Release/
+*.user
+*.suo
+*.log
